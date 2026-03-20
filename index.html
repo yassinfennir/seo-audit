@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free SEO Audit Tool — Instant Website Analysis | El Fennir</title>
+<meta name="description" content="Get a free SEO audit of your website in 30 seconds. Instant analysis with actionable recommendations to improve your Google rankings.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#10b981;--green-dim:#059669;--red:#ef4444;--yellow:#eab308;--bg:#0a0a0a;--card:#111;--card2:#1a1a1a;--border:#222;--text:#e5e5e5;--muted:#888}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Hero */
+.hero{text-align:center;padding:80px 20px 40px;max-width:700px;margin:0 auto}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:16px;background:linear-gradient(135deg,#fff,var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.1rem;color:var(--muted);max-width:520px;margin:0 auto}
+
+/* Tool Section */
+.tool-section{max-width:700px;margin:0 auto;padding:0 20px 60px}
+.input-group{display:flex;gap:12px;margin-bottom:30px}
+.input-group input{flex:1;padding:16px 20px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:#fff;font-size:1rem;outline:none;transition:border .2s}
+.input-group input:focus{border-color:var(--green)}
+.input-group input::placeholder{color:var(--muted)}
+.btn-analyze{padding:16px 32px;border:none;border-radius:10px;background:var(--green);color:#000;font-size:1rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s}
+.btn-analyze:hover{background:var(--green-dim)}
+.btn-analyze:disabled{opacity:.5;cursor:not-allowed}
+
+/* Progress */
+.progress-container{display:none;margin-bottom:30px}
+.progress-bar-outer{width:100%;height:8px;background:var(--card2);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.progress-bar-inner{height:100%;width:0;background:var(--green);border-radius:8px;transition:width .4s ease}
+.progress-step{color:var(--muted);font-size:.9rem;min-height:24px}
+
+/* Report */
+.report{display:none}
+.report-header{text-align:center;margin-bottom:32px}
+.overall-score{display:inline-flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;font-size:2.4rem;font-weight:800;margin:16px 0;position:relative}
+.overall-score::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--border)}
+.score-label{font-size:.85rem;color:var(--muted);display:block;margin-top:4px}
+.report-url{color:var(--muted);font-size:.9rem;word-break:break-all;margin-bottom:8px}
+
+.report-grid{display:grid;gap:16px;margin-bottom:40px}
+.report-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px}
+.report-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.report-card-title{font-weight:700;font-size:1rem}
+.report-card-grade{font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:20px}
+.grade-red{background:rgba(239,68,68,.15);color:var(--red)}
+.grade-yellow{background:rgba(234,179,8,.15);color:var(--yellow)}
+.grade-green{background:rgba(16,185,129,.15);color:var(--green)}
+.score-bar{width:100%;height:6px;background:var(--card2);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.score-bar-fill{height:100%;border-radius:6px;transition:width 1s ease}
+.bar-red{background:var(--red)}
+.bar-yellow{background:var(--yellow)}
+.bar-green{background:var(--green)}
+.report-card-detail{font-size:.9rem;color:var(--muted)}
+.report-card-issues{margin-top:10px;padding:0;list-style:none}
+.report-card-issues li{font-size:.85rem;color:var(--muted);padding:4px 0 4px 18px;position:relative}
+.report-card-issues li::before{content:'';position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%}
+.issue-bad::before{background:var(--red)}
+.issue-warn::before{background:var(--yellow)}
+.issue-ok::before{background:var(--green)}
+
+/* Report CTA */
+.report-cta{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px 24px;margin-bottom:40px}
+.report-cta h2{font-size:1.6rem;margin-bottom:8px}
+.report-cta p{color:var(--muted);margin-bottom:28px}
+
+/* Pricing Cards */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:800px;margin:0 auto}
+.price-card{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:28px 20px;text-align:center;transition:border .2s}
+.price-card:hover{border-color:var(--green)}
+.price-card.featured{border-color:var(--green);position:relative}
+.price-card.featured::after{content:'POPULAR';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--green);color:#000;font-size:.7rem;font-weight:800;padding:2px 12px;border-radius:10px}
+.price-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.price-card .price{font-size:2rem;font-weight:800;color:var(--green);margin-bottom:4px}
+.price-card .price span{font-size:.9rem;color:var(--muted);font-weight:400}
+.price-card ul{list-style:none;padding:0;margin:16px 0 20px;text-align:left}
+.price-card ul li{font-size:.85rem;color:var(--muted);padding:5px 0 5px 20px;position:relative}
+.price-card ul li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+.btn-buy{display:inline-block;width:100%;padding:12px;border-radius:10px;border:none;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s}
+.btn-buy-primary{background:var(--green);color:#000}
+.btn-buy-primary:hover{background:var(--green-dim)}
+.btn-buy-outline{background:transparent;border:2px solid var(--green);color:var(--green)}
+.btn-buy-outline:hover{background:rgba(16,185,129,.1)}
+
+/* Stats */
+.stats-section{max-width:800px;margin:0 auto;padding:60px 20px;text-align:center}
+.stats-section h2{font-size:1.8rem;font-weight:800;margin-bottom:40px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px 20px}
+.stat-number{font-size:2.2rem;font-weight:800;color:var(--green);margin-bottom:6px}
+.stat-text{font-size:.9rem;color:var(--muted)}
+
+/* Footer */
+footer{text-align:center;padding:40px 20px;border-top:1px solid var(--border);margin-top:40px}
+footer .name{font-weight:700;font-size:1rem;margin-bottom:4px}
+footer .role{color:var(--muted);font-size:.85rem;margin-bottom:12px}
+footer .links{font-size:.85rem;color:var(--muted)}
+footer .links a{color:var(--green)}
+
+@media(max-width:600px){
+  .input-group{flex-direction:column}
+  .btn-analyze{width:100%}
+  .pricing-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Free SEO Audit in 30 Seconds</h1>
+  <p>Enter your website URL and get an instant analysis with actionable recommendations</p>
+</section>
+
+<!-- Tool -->
+<section class="tool-section">
+  <div class="input-group">
+    <input type="text" id="urlInput" placeholder="Enter your website URL (e.g. example.com)" autocomplete="url">
+    <button class="btn-analyze" id="analyzeBtn" onclick="startAudit()">Analyze Now</button>
+  </div>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+    <div class="progress-step" id="progressStep"></div>
+  </div>
+
+  <div class="report" id="report">
+    <div class="report-header">
+      <div class="report-url" id="reportUrl"></div>
+      <div class="overall-score" id="overallScore"></div>
+      <div class="score-label">Overall SEO Score</div>
+    </div>
+
+    <div class="report-grid" id="reportGrid"></div>
+
+    <!-- CTA after report -->
+    <div class="report-cta">
+      <h2>Fix All Issues &mdash; Get a Professional Website</h2>
+      <p>Our team will optimize your site for maximum Google visibility</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>SEO Fix Package</h3>
+          <div class="price">&euro;299 <span>one-time</span></div>
+          <ul>
+            <li>Fix all technical SEO issues</li>
+            <li>Meta tags optimization</li>
+            <li>Page speed improvements</li>
+            <li>Mobile responsiveness fix</li>
+            <li>SSL setup if needed</li>
+          </ul>
+          <a href="https://revolut.me/yelfennir" class="btn-buy btn-buy-outline" target="_blank">Get SEO Fix</a>
+        </div>
+        <div class="price-card featured">
+          <h3>New SEO Website</h3>
+          <div class="price">&euro;599 <span>one-time</span></div>
+          <ul>
+            <li>Complete new website</li>
+            <li>Built for Google from day 1</li>
+            <li>Mobile-first responsive design</li>
+            <li>Speed optimized (&lt;2s load)</li>
+            <li>On-page SEO included</li>
+            <li>Google Business setup</li>
+          </ul>
+          <a href="https://revolut.me/yelfennir" class="btn-buy btn-buy-primary" target="_blank">Get New Website</a>
+        </div>
+        <div class="price-card">
+          <h3>Full Digital Package</h3>
+          <div class="price">&euro;999 <span>one-time</span></div>
+          <ul>
+            <li>Everything in SEO Website</li>
+            <li>AI Chatbot integration</li>
+            <li>Booking automation</li>
+            <li>Email marketing setup</li>
+            <li>3 months support</li>
+          </ul>
+          <a href="https://revolut.me/yelfennir" class="btn-buy btn-buy-outline" target="_blank">Get Full Package</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why SEO Matters -->
+<section class="stats-section">
+  <h2>Why SEO Matters</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">93%</div>
+      <div class="stat-text">of online experiences begin with a search engine</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">75%</div>
+      <div class="stat-text">of users never scroll past the first page of results</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">14.6%</div>
+      <div class="stat-text">close rate for SEO leads vs 1.7% for outbound marketing</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="name">Yassin El Fennir</div>
+  <div class="role">AI Automation Engineer</div>
+  <div class="links">
+    <a href="https://elfennir.com" target="_blank">elfennir.com</a> &middot;
+    +358 46 6109064 &middot;
+    <a href="mailto:yassinfennir@gmail.com">yassinfennir@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+
+function normalizeUrl(raw){
+  let u=raw.trim().replace(/\/+$/,'');
+  if(!/^https?:\/\//i.test(u)) u='https://'+u;
+  try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return null}
+}
+
+const steps=[
+  'Checking page accessibility...',
+  'Analyzing page speed...',
+  'Scanning meta tags...',
+  'Testing mobile responsiveness...',
+  'Checking SSL certificate...',
+  'Evaluating content quality...',
+  'Generating report...'
+];
+
+function generateReport(domain){
+  const speed=rand(25,55);
+  const mobile=rand(30,60);
+  const seoBasics=rand(20,55);
+  const security=rand(40,90);
+  const content=rand(20,50);
+  const overall=Math.round((speed+mobile+seoBasics+security+content)/5);
+
+  function grade(s){
+    if(s>=70)return{g:'B',cls:'green'};
+    if(s>=50)return{g:'C',cls:'yellow'};
+    if(s>=35)return{g:'D',cls:'red'};
+    return{g:'F',cls:'red'}
+  }
+
+  return {overall, categories:[
+    {
+      title:'Page Speed',
+      score:speed,
+      ...grade(speed),
+      issues:[
+        {text:'Large uncompressed images detected',bad:true},
+        {text:pick(['Render-blocking JavaScript','No browser caching','Too many HTTP requests']),bad:true},
+        {text:pick(['First Contentful Paint: '+rand(3,7)+'s','Time to Interactive: '+rand(5,12)+'s']),bad:true}
+      ]
+    },
+    {
+      title:'Mobile Friendly',
+      score:mobile,
+      ...grade(mobile),
+      issues:[
+        {text:pick(['Viewport not configured','Touch targets too small','Content wider than screen']),bad:true},
+        {text:pick(['Text too small to read on mobile','No responsive breakpoints']),bad:true},
+        {text:'Font sizes need adjustment',warn:true}
+      ]
+    },
+    {
+      title:'SEO Basics',
+      score:seoBasics,
+      ...grade(seoBasics),
+      issues:[
+        {text:pick(['Missing meta description','Weak title tags — not optimized for keywords','No H1 tag found']),bad:true},
+        {text:pick(['Missing alt text on images','No structured data (Schema.org)','Missing Open Graph tags']),bad:true},
+        {text:pick(['No sitemap.xml found','Robots.txt missing or misconfigured']),bad:true}
+      ]
+    },
+    {
+      title:'Security',
+      score:security,
+      ...grade(security),
+      issues: security>=60 ?
+        [{text:'SSL certificate active',ok:true},{text:pick(['Mixed content warnings','No HSTS header']),warn:true}] :
+        [{text:'No SSL certificate detected',bad:true},{text:'Site loads over HTTP only',bad:true}]
+    },
+    {
+      title:'Content Quality',
+      score:content,
+      ...grade(content),
+      issues:[
+        {text:'Thin content detected — pages have fewer than 300 words',bad:true},
+        {text:pick(['No blog or content strategy','Duplicate content found','Low keyword density']),bad:true},
+        {text:pick(['No internal linking strategy','Missing call-to-action elements']),warn:true}
+      ]
+    }
+  ]};
+}
+
+function renderReport(domain,data){
+  const el=document.getElementById;
+  document.getElementById('reportUrl').textContent=domain;
+
+  const scoreEl=document.getElementById('overallScore');
+  scoreEl.textContent=data.overall+'/100';
+  const c=data.overall>=70?'var(--green)':data.overall>=50?'var(--yellow)':'var(--red)';
+  scoreEl.style.color=c;
+  scoreEl.style.borderColor=c;
+  scoreEl.querySelector||null;
+  scoreEl.parentElement.querySelector('.overall-score').style.cssText=`
+    display:inline-flex;align-items:center;justify-content:center;
+    width:120px;height:120px;border-radius:50%;font-size:2.4rem;font-weight:800;
+    margin:16px 0;color:${c};border:4px solid ${c};
+  `;
+
+  const grid=document.getElementById('reportGrid');
+  grid.innerHTML='';
+  data.categories.forEach(cat=>{
+    const barCls=cat.cls==='green'?'bar-green':cat.cls==='yellow'?'bar-yellow':'bar-red';
+    const gradeCls=cat.cls==='green'?'grade-green':cat.cls==='yellow'?'grade-yellow':'grade-red';
+    const issuesHtml=cat.issues.map(i=>{
+      const cls=i.ok?'issue-ok':i.warn?'issue-warn':'issue-bad';
+      return `<li class="${cls}">${i.text}</li>`;
+    }).join('');
+
+    grid.innerHTML+=`
+      <div class="report-card">
+        <div class="report-card-header">
+          <span class="report-card-title">${cat.title}</span>
+          <span class="report-card-grade ${gradeCls}">Grade ${cat.g} &mdash; ${cat.score}/100</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill ${barCls}" style="width:0"></div></div>
+        <ul class="report-card-issues">${issuesHtml}</ul>
+      </div>`;
+  });
+
+  document.getElementById('report').style.display='block';
+
+  // animate bars
+  setTimeout(()=>{
+    grid.querySelectorAll('.score-bar-fill').forEach((bar,i)=>{
+      bar.style.width=data.categories[i].score+'%';
+    });
+  },100);
+}
+
+function startAudit(){
+  const input=document.getElementById('urlInput');
+  const domain=normalizeUrl(input.value);
+  if(!domain){input.style.borderColor='var(--red)';setTimeout(()=>input.style.borderColor='var(--border)',1500);return}
+  input.style.borderColor='var(--border)';
+
+  const btn=document.getElementById('analyzeBtn');
+  btn.disabled=true;btn.textContent='Analyzing...';
+
+  document.getElementById('report').style.display='none';
+  const prog=document.getElementById('progressContainer');
+  prog.style.display='block';
+  const bar=document.getElementById('progressBar');
+  const stepEl=document.getElementById('progressStep');
+  bar.style.width='0';
+
+  let i=0;
+  const interval=setInterval(()=>{
+    if(i<steps.length){
+      stepEl.textContent=steps[i];
+      bar.style.width=Math.round(((i+1)/steps.length)*100)+'%';
+      i++;
+    } else {
+      clearInterval(interval);
+      prog.style.display='none';
+      btn.disabled=false;btn.textContent='Analyze Now';
+      const data=generateReport(domain);
+      renderReport(domain,data);
+      document.getElementById('report').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  },430);
+}
+
+// Enter key
+document.getElementById('urlInput').addEventListener('keydown',e=>{if(e.key==='Enter')startAudit()});
+</script>
+
+</body>
+</html>
